@@ -21,7 +21,9 @@ A mobile-first, bilingual (Bulgarian default, full English parity) shop for **on
 
 ## Quick start
 
-Requires **Node.js 20.11+**.
+**On a Mac, the easy way:** double-click `start-preview.command` in Finder. The first time, it installs dependencies and creates `.env` with the password `preview`. Then it opens http://localhost:3000. Close the Terminal window to stop the site.
+
+**Any system** (requires **Node.js 20.11+**):
 
 ```bash
 npm install
