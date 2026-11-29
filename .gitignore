@@ -1,0 +1,11 @@
+node_modules/
+dist/
+public/build/
+data/*.json
+!data/.gitkeep
+.env
+.env.*
+!.env.example
+bench-results/raw/
+*.log
+.DS_Store

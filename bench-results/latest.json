@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "date": "2026-11-29T16:13:52.731Z",
+    "node": "v22.23.5",
+    "chrome": "headless Chrome via playwright-core",
+    "viewport": "390×844 @3x, touch, isMobile",
+    "network": "Lighthouse slow 4G: 150 ms RTT, 1.6 Mbit/s down, 750 kbit/s up (unless 'unthrottled')",
+    "cpu": "4× slowdown (unless 'unthrottled')",
+    "payments": "built-in simulator (no Stripe keys)",
+    "analytics": "declined (consent cookie = denied)",
+    "server": "local, same machine (no real network distance to the server)"
+  },
+  "results": {
+    "express · cold · slow 4G + 4× CPU": {
+      "n": 10,
+      "median": 1537,
+      "p75": 1615,
+      "min": 1283,
+      "max": 1639,
+      "failures": 0,
+      "lcp": {
+        "n": 10,
+        "median": 548,
+        "p75": 575,
+        "min": 392,
+        "max": 756
+      },
+      "cls": 0,
+      "fcp": {
+        "n": 10,
+        "median": 548,
+        "p75": 575,
+        "min": 392,
+        "max": 756
+      },
+      "expressReady": {
+        "n": 10,
+        "median": 683,
+        "p75": 687,
+        "min": 664,
+        "max": 876
+      },
+      "raw": [
+        1639,
+        1474,
+        1486,
+        1414,
+        1573,
+        1598,
+        1633,
+        1620,
+        1500,
+        1283
+      ]
+    },
+    "express · warm · slow 4G + 4× CPU": {
+      "n": 10,
+      "median": 1312,
+      "p75": 1339,
+      "min": 1260,
+      "max": 1362,
+      "failures": 0,
+      "lcp": {
+        "n": 10,
+        "median": 418,
+        "p75": 424,
+        "min": 384,
+        "max": 428
+      },
+      "cls": 0,
+      "fcp": {
+        "n": 10,
+        "median": 418,
+        "p75": 424,
+        "min": 384,
+        "max": 428
+      },
+      "expressReady": null,
+      "raw": [
+        1297,
+        1342,
+        1278,
+        1260,
+        1309,
+        1287,
+        1315,
+        1362,
+        1330,
+        1354
+      ]
+    },
+    "express · cold · unthrottled": {
+      "n": 10,
+      "median": 606,
+      "p75": 616,
+      "min": 579,
+      "max": 676,
+      "failures": 0,
+      "lcp": {
+        "n": 10,
+        "median": 148,
+        "p75": 162,
+        "min": 0,
+        "max": 212
+      },
+      "cls": 0,
+      "fcp": {
+        "n": 10,
+        "median": 152,
+        "p75": 162,
+        "min": 120,
+        "max": 212
+      },
+      "expressReady": null,
+      "raw": [
+        676,
+        596,
+        579,
+        584,
+        601,
+        617,
+        646,
+        614,
+        611,
+        586
+      ]
+    },
+    "card form · cold · slow 4G + 4× CPU": {
+      "n": 10,
+      "median": 2296,
+      "p75": 2354,
+      "min": 2175,
+      "max": 2424,
+      "failures": 0,
+      "lcp": null,
+      "cls": null,
+      "fcp": null,
+      "expressReady": null,
+      "raw": [
+        2402,
+        2308,
+        2181,
+        2230,
+        2369,
+        2175,
+        2293,
+        2424,
+        2298,
+        2254
+      ]
+    },
+    "office + COD · cold · slow 4G + 4× CPU": {
+      "n": 10,
+      "median": 2706,
+      "p75": 3126,
+      "min": 2315,
+      "max": 3264,
+      "failures": 0,
+      "lcp": null,
+      "cls": null,
+      "fcp": null,
+      "expressReady": null,
+      "raw": [
+        3047,
+        2315,
+        3243,
+        3264,
+        2762,
+        2649,
+        2562,
+        2578,
+        3152,
+        2417
+      ]
+    },
+    "card declined → retry · cold · slow 4G + 4× CPU": {
+      "n": 5,
+      "median": 3422,
+      "p75": 3478,
+      "min": 3287,
+      "max": 3506,
+      "failures": 0,
+      "lcp": null,
+      "cls": null,
+      "fcp": null,
+      "expressReady": null,
+      "raw": [
+        3506,
+        3422,
+        3287,
+        3346,
+        3478
+      ]
+    },
+    "card + bank challenge · cold · slow 4G + 4× CPU": {
+      "n": 5,
+      "median": 2916,
+      "p75": 2953,
+      "min": 2819,
+      "max": 2956,
+      "failures": 0,
+      "lcp": null,
+      "cls": null,
+      "fcp": null,
+      "expressReady": null,
+      "raw": [
+        2857,
+        2956,
+        2819,
+        2953,
+        2916
+      ]
+    }
+  }
+}
