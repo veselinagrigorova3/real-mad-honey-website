@@ -19,6 +19,14 @@ A mobile-first, bilingual (Bulgarian default, full English parity) shop for **on
 
 ---
 
+## Offline preview: no install
+
+`npm run build:static` writes **`dist-static/real-mad-honey-preview.html`**: the whole storefront in one file of about 380 KB, with scripts, styles and fonts inlined. Double-click it and it opens in your browser, with no Node.js, Terminal or network needed.
+
+- **How it works:** the real server code runs inside the page, so the pages, checkout simulator, batch lookup, withdrawal flow and ops console all work as they do on localhost.
+- **What's stored:** orders exist only in that browser tab and disappear on reload.
+- **Sharing:** it uses the brand name under terms that are still open with the supplier, so share it only with people allowed to see the concept. Don't host it publicly.
+
 ## Quick start
 
 **On a Mac, the easy way:** double-click `start-preview.command` in Finder. The first time, it installs dependencies and creates `.env` with the password `preview`. Then it opens http://localhost:3000. Close the Terminal window to stop the site.
@@ -46,6 +54,8 @@ npm run build && npm start
 | `npm test` | 40 unit and HTTP tests (domain rules, idempotency, webhooks, pages) |
 | `npm run test:browser` | 67 end-to-end checks in real Chrome. Writes [docs/browser-check.md](docs/browser-check.md) and screenshots |
 | `npm run bench` | Checkout timing benchmark. Writes [docs/timings.md](docs/timings.md) |
+| `npm run build:static` | Builds the offline single-file preview (`dist-static/`) |
+| `npm run test:offline` | Builds it and runs 10 checks with the file opened from disk in Chrome |
 | `npm run art` | Exports the neutral hero mockup to `docs/art/` |
 | `npm run typecheck` | TypeScript strict check |
 
@@ -94,6 +104,7 @@ src/
   server/stripe.ts     minimal Stripe TEST-mode client (PaymentIntents), no SDK
   web/                 server-rendered HTML, the label-panel components, styles, emails, SVG art
   client/              main.ts (every page, ~7 KB) · checkout.ts (order flow, ~20 KB)
+  static/entry.ts      offline preview: runs the server app in the browser (one HTML file)
 ```
 
 - **Server-rendered, progressively enhanced.** Every page is usable with JavaScript off. The order form posts normally (COD and the card simulator), and the pickup search works with a submit button. The delivery and payment panels switch with CSS `:has()`. JavaScript adds the express wallet, live totals, inline validation and same-page confirmation.

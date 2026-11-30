@@ -2,6 +2,7 @@
  * Entry point: `npm run dev` (watch) or `npm run build && npm start`.
  */
 import { serve } from "@hono/node-server";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { ConfigError, loadConfig } from "./config.js";
@@ -64,7 +65,17 @@ function main() {
   const shop = new Shop({ db, onChange: persist, renderEmail, simulatorSecret: cfg.simulatorSecret });
   setInterval(() => shop.sweep(), 30_000).unref();
 
-  const app = createApp({ cfg, shop, css });
+  const immutable = "public, max-age=31536000, immutable";
+  const app = createApp({
+    cfg,
+    shop,
+    css,
+    registerStatic: (a) => {
+      a.use("/fonts/*", serveStatic({ root: "./public", onFound: (_p, c) => c.header("Cache-Control", immutable) }));
+      a.use("/build/*", serveStatic({ root: "./public", onFound: (_p, c) => c.header("Cache-Control", immutable) }));
+      a.get("/favicon.svg", serveStatic({ path: "./public/favicon.svg", onFound: (_p, c) => c.header("Cache-Control", "public, max-age=86400") }));
+    },
+  });
   serve({ fetch: app.fetch, port: cfg.port, hostname: cfg.host }, (info) => {
     console.log(`\nReal Mad Honey — private preview`);
     console.log(`  URL:       http://${info.address === "::" ? "localhost" : info.address}:${info.port}/`);

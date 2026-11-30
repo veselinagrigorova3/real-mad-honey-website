@@ -3,13 +3,10 @@ import type { Boot } from "../web/client-data.js";
 export const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 export const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 
-let bootCache: Boot | null = null;
 export function getBoot(): Boot | null {
-  if (bootCache) return bootCache;
   const el = document.getElementById("boot");
   if (!el?.textContent) return null;
-  bootCache = JSON.parse(el.textContent) as Boot;
-  return bootCache;
+  return JSON.parse(el.textContent) as Boot;
 }
 
 export const fmtMoney = (cents: number, intl: string) =>
@@ -20,8 +17,23 @@ export const tpl = (s: string, ...args: string[]) => args.reduce((acc, a, i) => 
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function consentState(): "granted" | "denied" | null {
-  const m = document.cookie.match(/(?:^|;\s*)rmh_consent=(granted|denied)/);
-  return (m?.[1] as "granted" | "denied") ?? null;
+  let cookie = "";
+  try {
+    cookie = document.cookie;
+  } catch {
+    /* cookies can be unavailable (sandboxed or file:// views) */
+  }
+  const m = cookie.match(/(?:^|;\s*)rmh_consent=(granted|denied)/);
+  return (m?.[1] as "granted" | "denied") ?? (memoryConsent);
+}
+let memoryConsent: "granted" | "denied" | null = null;
+export function writeConsent(v: "granted" | "denied") {
+  memoryConsent = v;
+  try {
+    document.cookie = `rmh_consent=${v}; Max-Age=15552000; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+  } catch {
+    /* keep the in-memory choice */
+  }
 }
 
 export function track(event: string) {
@@ -50,8 +62,15 @@ export async function postJSON<T = Record<string, unknown>>(url: string, body: u
 }
 
 /** Shared timeline for the ten-second measurement (navigation start = 0). */
-export const perfMarks: { firstInteraction: number | null; orderButton: number | null } = (window as unknown as { __rmh?: typeof perfMarks }).__rmh ??
-  ((window as unknown as { __rmh: typeof perfMarks }).__rmh = { firstInteraction: null, orderButton: null });
+export const perfMarks: { firstInteraction: number | null; orderButton: number | null; navStart: number } = (window as unknown as { __rmh?: typeof perfMarks }).__rmh ??
+  ((window as unknown as { __rmh: typeof perfMarks }).__rmh = { firstInteraction: null, orderButton: null, navStart: 0 });
+
+/** Offline preview: each in-app page render counts as a new navigation start. */
+export function resetPerf(navStart: number) {
+  perfMarks.firstInteraction = null;
+  perfMarks.orderButton = null;
+  perfMarks.navStart = navStart;
+}
 
 export function markOrderButton() {
   if (perfMarks.orderButton === null) perfMarks.orderButton = performance.now();

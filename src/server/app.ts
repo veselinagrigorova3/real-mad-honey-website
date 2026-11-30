@@ -1,6 +1,5 @@
 import { Hono, type Context } from "hono";
 import { compress } from "hono/compress";
-import { serveStatic } from "@hono/node-server/serve-static";
 import { getCookie, setCookie } from "hono/cookie";
 import type { AppConfig } from "../config.js";
 import { t } from "../content/i18n/index.js";
@@ -37,12 +36,18 @@ export interface AppDeps {
   cfg: AppConfig;
   shop: Shop;
   css: string;
+  /** Password gate (default on). Only the offline single-file preview turns it off. */
+  gate?: boolean;
+  /** Response compression (default on). */
+  compression?: boolean;
+  /** Registers static asset routes (Node server only). */
+  registerStatic?: (app: Hono<Env>) => void;
 }
 
 const COOKIE = "rmh_preview";
 const CONSENT = "rmh_consent";
 
-export function createApp({ cfg, shop, css }: AppDeps) {
+export function createApp({ cfg, shop, css, gate = true, compression = true, registerStatic }: AppDeps) {
   const app = new Hono<Env>();
   const stripe = cfg.stripe ? new StripeTest(cfg.stripe.secretKey) : null;
   const secure = cfg.baseUrl.startsWith("https://");
@@ -79,7 +84,7 @@ export function createApp({ cfg, shop, css }: AppDeps) {
       h.set("Cache-Control", "no-store");
     }
   });
-  app.use("*", compress());
+  if (compression) app.use("*", compress());
 
   /* ───────────────────────── Public, ungated routes ───────────────────────── */
   app.get("/robots.txt", (c) => c.text("User-agent: *\nDisallow: /\n"));
@@ -165,7 +170,7 @@ export function createApp({ cfg, shop, css }: AppDeps) {
 
   app.use("*", async (c, next) => {
     const p = c.req.path;
-    if (p.startsWith("/fonts/") || p === "/favicon.svg") return next();
+    if (!gate || p.startsWith("/fonts/") || p === "/favicon.svg") return next();
     if (await validCookie(getCookie(c, COOKIE))) return next();
     if (p.startsWith("/api/")) return c.json({ ok: false, error: "preview_login_required" }, 401);
     return c.redirect(`/preview/login?next=${encodeURIComponent(p + (c.req.url.includes("?") ? "?" + c.req.url.split("?")[1] : ""))}`, 302);
@@ -182,10 +187,7 @@ export function createApp({ cfg, shop, css }: AppDeps) {
   });
 
   /* ───────────────────────── Static assets ───────────────────────── */
-  const immutable = { onFound: (_p: string, c: Context) => c.header("Cache-Control", "public, max-age=31536000, immutable") };
-  app.use("/fonts/*", serveStatic({ root: "./public", ...immutable }));
-  app.use("/build/*", serveStatic({ root: "./public", ...immutable }));
-  app.get("/favicon.svg", serveStatic({ path: "./public/favicon.svg", onFound: (_p, c) => c.header("Cache-Control", "public, max-age=86400") }));
+  registerStatic?.(app);
 
   /* ───────────────────────── Helpers ───────────────────────── */
   const consented = (c: Context) => getCookie(c, CONSENT) === "granted";
@@ -613,3 +615,4 @@ export function createApp({ cfg, shop, css }: AppDeps) {
 }
 
 export { totals, orderForm };
+export type { Env };

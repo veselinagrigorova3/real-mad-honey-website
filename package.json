@@ -15,7 +15,9 @@
     "test": "node scripts/build.mjs --client && node --import tsx --test test/*.test.ts",
     "test:browser": "node scripts/build.mjs && node scripts/browser-check.mjs",
     "bench": "node scripts/build.mjs && node scripts/bench.mjs",
-    "art": "node --import tsx scripts/export-art.mjs"
+    "art": "node --import tsx scripts/export-art.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "test:offline": "node scripts/build-static.mjs && node scripts/offline-check.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

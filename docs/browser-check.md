@@ -1,6 +1,6 @@
 # Browser check results
 
-Run: 2026-11-29T16:16:11.904Z · Chrome (headless) via playwright-core · simulator payments · in-memory data
+Run: 2026-11-30T15:35:10.237Z · Chrome (headless) via playwright-core · simulator payments · in-memory data
 
 **67/67 checks passed.**
 
@@ -15,7 +15,7 @@ Run: 2026-11-29T16:16:11.904Z · Chrome (headless) via playwright-core · simula
 | ✅ | Mobile: no consent prompt over the first screen |  |
 | ✅ | One tap on 'Поръчай сега' brings the order controls into view | focus=order-h |
 | ✅ | No JavaScript errors on the product page |  |
-| ✅ | Express wallet → confirmed test order | Тестовата поръчка е потвърдена. (1558 ms after navigation start, scripted) |
+| ✅ | Express wallet → confirmed test order | Тестовата поръчка е потвърдена. (1575 ms after navigation start, scripted) |
 | ✅ | Receipt shows the measured timing |  |
 | ✅ | Wallet cancel closes the sheet and keeps the page |  |
 | ✅ | Wallet: unsupported postcode is explained before commitment |  |
